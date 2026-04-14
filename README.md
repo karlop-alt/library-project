@@ -98,3 +98,5 @@ python manage.py check
 - SQLite ya viene configurado por defecto en Django.
 - Bootstrap 5 se carga mediante CDN para simplificar la ejecución.
 - El admin ya está configurado para buscar y filtrar registros.
+
+Prueba de rama feature/crud-libros para flujo de trabajo en Git.
