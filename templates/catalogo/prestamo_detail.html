@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Detalle de préstamo{% endblock %}
+{% block content %}
+<div class="card shadow-sm"><div class="card-body"><h1 class="h3">Detalle del préstamo</h1><p><strong>Libro:</strong> {{ prestamo.libro.titulo }}</p><p><strong>Socio:</strong> {{ prestamo.socio.nombre }}</p><p><strong>Fecha de préstamo:</strong> {{ prestamo.fecha_prestamo }}</p><p><strong>Fecha de devolución:</strong> {{ prestamo.fecha_devolucion|default:'Pendiente' }}</p><a class="btn btn-secondary" href="{% url 'prestamo-update' prestamo.pk %}">Editar</a> <a class="btn btn-outline-danger" href="{% url 'prestamo-delete' prestamo.pk %}">Eliminar</a></div></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Inicio | Biblioteca{% endblock %}
+{% block content %}
+<div class="p-4 p-md-5 mb-4 bg-white rounded-3 shadow-sm">
+  <div class="container-fluid py-2">
+    <h1 class="display-6 fw-bold">Sistema de Biblioteca</h1>
+    <p class="col-md-8 fs-5">Administra libros, socios y préstamos desde una interfaz web construida con Django 5.x y Bootstrap 5.</p>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h5>Libros</h5><p class="display-6">{{ total_libros }}</p></div></div></div>
+  <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h5>Socios</h5><p class="display-6">{{ total_socios }}</p></div></div></div>
+  <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h5>Préstamos</h5><p class="display-6">{{ total_prestamos }}</p></div></div></div>
+  <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h5>Disponibles</h5><p class="display-6">{{ libros_disponibles }}</p></div></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Libros{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">Libros</h1>
+  <a class="btn btn-primary" href="{% url 'libro-create' %}">Nuevo libro</a>
+</div>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-5"><input type="text" name="q" class="form-control" placeholder="Buscar por título, autor o ISBN" value="{{ request.GET.q }}"></div>
+  <div class="col-md-3"><select name="disponible" class="form-select"><option value="">Disponibilidad</option><option value="true" {% if request.GET.disponible == 'true' %}selected{% endif %}>Disponible</option><option value="false" {% if request.GET.disponible == 'false' %}selected{% endif %}>No disponible</option></select></div>
+  <div class="col-md-2"><input type="number" name="anio" class="form-control" placeholder="Año" value="{{ request.GET.anio }}"></div>
+  <div class="col-md-2 d-grid"><button class="btn btn-outline-primary">Filtrar</button></div>
+</form>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover mb-0"><thead class="table-light"><tr><th>Título</th><th>Autor</th><th>ISBN</th><th>Año</th><th>Disponible</th><th></th></tr></thead><tbody>
+{% for libro in libros %}
+<tr><td><a href="{% url 'libro-detail' libro.pk %}">{{ libro.titulo }}</a></td><td>{{ libro.autor }}</td><td>{{ libro.isbn }}</td><td>{{ libro.anio }}</td><td>{% if libro.disponible %}Sí{% else %}No{% endif %}</td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{% url 'libro-update' libro.pk %}">Editar</a> <a class="btn btn-sm btn-outline-danger" href="{% url 'libro-delete' libro.pk %}">Eliminar</a></td></tr>
+{% empty %}
+<tr><td colspan="6" class="text-center py-4">No hay libros registrados.</td></tr>
+{% endfor %}
+</tbody></table></div></div>
+{% include 'catalogo/pagination.html' with page_obj=page_obj %}
+{% endblock %}

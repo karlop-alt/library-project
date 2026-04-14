@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Detalle de socio{% endblock %}
+{% block content %}
+<div class="card shadow-sm"><div class="card-body"><h1 class="h3">{{ socio.nombre }}</h1><p><strong>Email:</strong> {{ socio.email }}</p><p><strong>Teléfono:</strong> {{ socio.telefono }}</p><a class="btn btn-secondary" href="{% url 'socio-update' socio.pk %}">Editar</a> <a class="btn btn-outline-danger" href="{% url 'socio-delete' socio.pk %}">Eliminar</a></div></div>
+{% endblock %}

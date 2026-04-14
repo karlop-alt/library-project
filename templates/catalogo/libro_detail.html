@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Detalle de libro{% endblock %}
+{% block content %}
+<div class="card shadow-sm"><div class="card-body"><h1 class="h3">{{ libro.titulo }}</h1><p><strong>Autor:</strong> {{ libro.autor }}</p><p><strong>ISBN:</strong> {{ libro.isbn }}</p><p><strong>Año:</strong> {{ libro.anio }}</p><p><strong>Disponible:</strong> {% if libro.disponible %}Sí{% else %}No{% endif %}</p><a class="btn btn-secondary" href="{% url 'libro-update' libro.pk %}">Editar</a> <a class="btn btn-outline-danger" href="{% url 'libro-delete' libro.pk %}">Eliminar</a></div></div>
+{% endblock %}
